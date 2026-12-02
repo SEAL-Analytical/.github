@@ -1,0 +1,60 @@
+name: Feature
+description: New or changed behavior that users of the software or instrument will notice.
+type: Feature
+assignees:
+  - CAndreas7
+projects:
+  - SEAL-Analytical/1
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Title:** name the outcome, not a mechanical step - e.g. "Heater control: move from on/off to closed-loop PID", not "Merge branch X to main".
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What should change, and why it's needed.
+    validations:
+      required: true
+  - type: dropdown
+    id: instrument
+    attributes:
+      label: Instrument
+      multiple: true
+      options:
+        - AQ300
+        - AQ400
+        - AQ470
+        - AQ700
+        - AQ2
+        - Deena 4
+        - Not instrument-specific
+        - Other / unknown
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      description: What has to be true for this to be done. Mechanical steps (including the merge) go here, not in the title.
+      value: |
+        - [ ] 
+    validations:
+      required: true
+  - type: input
+    id: software-version
+    attributes:
+      label: Software version
+      description: Version this applies to or builds on, if relevant.
+  - type: textarea
+    id: code-location
+    attributes:
+      label: Code location
+      description: Branch, file, class, etc., if known.
+      value: unknown
+  - type: textarea
+    id: open-questions
+    attributes:
+      label: Open questions / related
+      description: Open questions, blockers, related issues or PRs.

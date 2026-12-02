@@ -1,0 +1,97 @@
+name: Bug
+description: Something behaves wrongly - in the field, in the lab, or found in code.
+type: Bug
+assignees:
+  - CAndreas7
+projects:
+  - SEAL-Analytical/1
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Title:** a plain-language sentence, no prefix - e.g. "AQ470: barcode scanner doesn't activate from the Select dialog".
+        Missing information is fine - write "unknown" or "not yet captured" rather than leaving a field out.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What goes wrong, and who or what it affects.
+    validations:
+      required: true
+  - type: dropdown
+    id: instrument
+    attributes:
+      label: Instrument
+      description: Pick the closest match. Select several if it affects more than one.
+      multiple: true
+      options:
+        - AQ300
+        - AQ400
+        - AQ470
+        - AQ700
+        - AQ2
+        - Deena 4
+        - Not instrument-specific
+        - Other / unknown
+    validations:
+      required: true
+  - type: input
+    id: software-version
+    attributes:
+      label: Software version
+      description: AQ / Deena software version, e.g. 2.6.0.A46. Write "unknown" if not known.
+    validations:
+      required: true
+  - type: input
+    id: firmware-version
+    attributes:
+      label: Firmware / other versions
+      description: CPU board firmware, robot DLL, installer, etc., if relevant.
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: How often does it happen?
+      options:
+        - Every time
+        - Intermittently
+        - Seen once
+        - Unknown
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Concrete steps. For a second-hand or field report with no controlled repro, write "not yet captured".
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: expected-actual
+    attributes:
+      label: Expected vs Actual
+      value: |
+        **Expected:**
+
+        **Actual:**
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs / evidence
+      description: Screenshots, log excerpts, tray/report files. Drag files in here.
+  - type: textarea
+    id: code-location
+    attributes:
+      label: Code location
+      description: File, function or line if known. Leave as "unknown" if not investigated yet.
+      value: unknown
+  - type: textarea
+    id: open-questions
+    attributes:
+      label: Open questions / related
+      description: Open questions, blockers, related issues or PRs.
