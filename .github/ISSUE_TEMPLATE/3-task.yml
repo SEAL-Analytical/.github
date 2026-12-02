@@ -1,0 +1,39 @@
+name: Task
+description: Engineering work with no user-visible behavior change - cleanup, tooling, investigation, process.
+type: Task
+assignees:
+  - CAndreas7
+projects:
+  - SEAL-Analytical/1
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Title:** name the outcome, not a mechanical step - e.g. "Project structure cleanup: src/ reorg", not "Merge branch X to main".
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What needs doing, and why.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      description: What has to be true for this to be done.
+      value: |
+        - [ ] 
+    validations:
+      required: true
+  - type: textarea
+    id: code-location
+    attributes:
+      label: Code location
+      description: Branch, file, class, etc., if known.
+      value: unknown
+  - type: textarea
+    id: open-questions
+    attributes:
+      label: Open questions / related
+      description: Open questions, blockers, related issues or PRs.

@@ -1,0 +1,7 @@
+# Every issue goes through one of the forms below, so Type, assignee and the
+# AQ Engineering board are set automatically and no required section is skipped.
+blank_issues_enabled: false
+contact_links:
+  - name: Issue-tracking process (org members)
+    url: https://github.com/SEAL-Analytical/AQ-Software/blob/main/docs/ISSUE_TRACKING.md
+    about: Priority and Size definitions, board workflow, title and branch naming.
