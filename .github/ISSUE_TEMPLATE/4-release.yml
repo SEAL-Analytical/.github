@@ -1,0 +1,89 @@
+name: Release
+description: One per release - what's in it, what each PR is for, and our bench tests before the build goes to the lab.
+type: Task
+assignees:
+  - CAndreas7
+projects:
+  - SEAL-Analytical/1
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Title:** `<product> <version> release: contents and bench testing` - e.g. "AQ-Software 2.6.0.A48 release: contents and bench testing".
+
+        Open this as soon as the release has a first candidate build, and keep it updated until the build goes to the lab. The **bench checklist** here is engineering's own testing. The lab's acceptance testing is separate and isn't tracked in this issue.
+  - type: input
+    id: release
+    attributes:
+      label: Release
+      description: Product and version.
+      placeholder: AQ-Software 2.6.0.A48
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What this release is for and who it's for, in a sentence or two. Link the parent issue and scope document, if there are any.
+    validations:
+      required: true
+  - type: textarea
+    id: builds
+    attributes:
+      label: Builds
+      description: One line per candidate build. Add a line for each new candidate; don't overwrite the old ones.
+      value: |
+        | Build | Branch / tag | Commit | Contains | Checks |
+        |---|---|---|---|---|
+        | rc.1 |  |  |  | build warnings: ; test suites: ; exe SHA256:  |
+    validations:
+      required: true
+  - type: textarea
+    id: contents
+    attributes:
+      label: Contents
+      description: |
+        Every PR intended for this release, including ones not built yet. "Intent" is one sentence on what changes for the user or the instrument, not how the code does it. Bench: not started / in progress / passed / failed (link the comment).
+      value: |
+        | PR | Fixes | Intent | In build | Bench |
+        |---|---|---|---|---|
+        | # | # |  |  | not started |
+    validations:
+      required: true
+  - type: textarea
+    id: not-included
+    attributes:
+      label: Not in this release
+      description: Work that was considered and deferred, and where it went (next release, backlog).
+      value: _None_
+  - type: textarea
+    id: bench
+    attributes:
+      label: Bench checklist
+      description: |
+        Engineering bench tests, done by us on an instrument before the build goes to the lab. One group per PR; copy each PR's untested test-plan items here. Name the instrument for each check. Tick a box only when it passed on an instrument; a failure or waiver gets a comment (unit, build, date, what was seen) and a link from the box.
+      value: |
+        **PR # (fixes #) - short name**
+        - [ ]
+
+        **Regression (models that share the changed code)**
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: handoff
+    attributes:
+      label: Ready for lab
+      description: What has to be true before the build goes to the lab for acceptance testing.
+      value: |
+        - [ ] Every bench check is ticked, or waived with a comment.
+        - [ ] The release PRs are merged to `main`, and the final build is tagged from `main`.
+        - [ ] Release notes drafted.
+        - [ ] Build handed to the lab (date and build in a comment). Lab acceptance is tracked separately.
+    validations:
+      required: true
+  - type: textarea
+    id: open-questions
+    attributes:
+      label: Open questions / related
+      description: Blockers, risks, firmware or installer dependencies, related issues.
