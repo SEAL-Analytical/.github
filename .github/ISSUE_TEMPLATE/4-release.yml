@@ -43,11 +43,11 @@ body:
     attributes:
       label: Contents
       description: |
-        Every PR intended for this release, including ones not built yet. "Intent" is one sentence on what changes for the user or the instrument, not how the code does it. Bench: not started / in progress / passed / failed (link the comment).
+        Every PR intended for this release, including ones not built yet. "Intent" is one sentence on what changes for the user or the instrument, not how the code does it. "Build" is the candidate it's in (e.g. rc.1), or the one it's planned for (e.g. "rc.2 (planned)"). Work with no PR yet gets "not yet open" and its issue number. Bench: not started / in progress / passed / failed (link the comment).
       value: |
-        | PR | Fixes | Intent | In build | Bench |
+        | PR | Fixes | Intent | Build | Bench |
         |---|---|---|---|---|
-        | # | # |  |  | not started |
+        | # | # |  | rc.1 | not started |
     validations:
       required: true
   - type: textarea
